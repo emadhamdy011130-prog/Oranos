@@ -1,5 +1,10 @@
 package com.oranos.app.data.repository
 
+import com.oranos.app.data.local.AttachmentDao
+import com.oranos.app.data.local.AttachmentEntity
+import com.oranos.app.data.local.HabitDao
+import com.oranos.app.data.local.HabitEntity
+import com.oranos.app.data.local.HabitLogEntity
 import com.oranos.app.data.local.MemoryDao
 import com.oranos.app.data.local.MemoryEntity
 import com.oranos.app.data.local.MessageDao
@@ -10,6 +15,8 @@ import com.oranos.app.data.local.ProjectDao
 import com.oranos.app.data.local.ProjectEntity
 import com.oranos.app.data.local.TaskDao
 import com.oranos.app.data.local.TaskEntity
+import com.oranos.app.data.local.TransactionDao
+import com.oranos.app.data.local.TransactionEntity
 import kotlinx.coroutines.flow.Flow
 
 class TaskRepository(private val dao: TaskDao) {
@@ -55,4 +62,33 @@ class ChatRepository(private val dao: MessageDao) {
     fun observeAll(): Flow<List<MessageEntity>> = dao.observeAll()
     suspend fun add(role: String, content: String) = dao.insert(MessageEntity(role = role, content = content))
     suspend fun clear() = dao.clear()
+}
+
+class HabitRepository(private val dao: HabitDao) {
+    fun observeAll(): Flow<List<HabitEntity>> = dao.observeAll()
+    fun observeLogs(): Flow<List<HabitLogEntity>> = dao.observeAllLogs()
+    suspend fun save(habit: HabitEntity): Long =
+        if (habit.id == 0L) dao.insert(habit) else { dao.update(habit); habit.id }
+    suspend fun delete(habit: HabitEntity) {
+        dao.deleteLogs(habit.id)
+        dao.delete(habit)
+    }
+    suspend fun toggle(habitId: Long, date: Long) {
+        if (dao.getLog(habitId, date) != null) dao.deleteLog(habitId, date)
+        else dao.insertLog(HabitLogEntity(habitId = habitId, date = date))
+    }
+}
+
+class FinanceRepository(private val dao: TransactionDao) {
+    fun observeAll(): Flow<List<TransactionEntity>> = dao.observeAll()
+    suspend fun save(transaction: TransactionEntity): Long =
+        if (transaction.id == 0L) dao.insert(transaction) else { dao.update(transaction); transaction.id }
+    suspend fun delete(transaction: TransactionEntity) = dao.delete(transaction)
+}
+
+class AttachmentRepository(private val dao: AttachmentDao) {
+    fun observeAll(): Flow<List<AttachmentEntity>> = dao.observeAll()
+    suspend fun add(attachment: AttachmentEntity): Long = dao.insert(attachment)
+    suspend fun update(attachment: AttachmentEntity) = dao.update(attachment)
+    suspend fun delete(attachment: AttachmentEntity) = dao.delete(attachment)
 }

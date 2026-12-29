@@ -11,9 +11,13 @@ import androidx.room.RoomDatabase
         ProjectEntity::class,
         NoteEntity::class,
         MemoryEntity::class,
-        MessageEntity::class
+        MessageEntity::class,
+        HabitEntity::class,
+        HabitLogEntity::class,
+        TransactionEntity::class,
+        AttachmentEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class OranosDatabase : RoomDatabase() {
@@ -22,6 +26,9 @@ abstract class OranosDatabase : RoomDatabase() {
     abstract fun noteDao(): NoteDao
     abstract fun memoryDao(): MemoryDao
     abstract fun messageDao(): MessageDao
+    abstract fun habitDao(): HabitDao
+    abstract fun transactionDao(): TransactionDao
+    abstract fun attachmentDao(): AttachmentDao
 
     companion object {
         @Volatile

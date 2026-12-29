@@ -5,7 +5,10 @@ import android.content.Context
 import com.oranos.app.ai.AiRouter
 import com.oranos.app.ai.AssistantEngine
 import com.oranos.app.data.local.OranosDatabase
+import com.oranos.app.data.repository.AttachmentRepository
 import com.oranos.app.data.repository.ChatRepository
+import com.oranos.app.data.repository.FinanceRepository
+import com.oranos.app.data.repository.HabitRepository
 import com.oranos.app.data.repository.MemoryRepository
 import com.oranos.app.data.repository.NoteRepository
 import com.oranos.app.data.repository.ProjectRepository
@@ -21,6 +24,9 @@ class AppContainer(context: Context) {
     val noteRepository = NoteRepository(db.noteDao())
     val memoryRepository = MemoryRepository(db.memoryDao())
     val chatRepository = ChatRepository(db.messageDao())
+    val habitRepository = HabitRepository(db.habitDao())
+    val financeRepository = FinanceRepository(db.transactionDao())
+    val attachmentRepository = AttachmentRepository(db.attachmentDao())
     val settingsRepository = SettingsRepository(context)
     val assistantEngine = AssistantEngine(AiRouter())
 }

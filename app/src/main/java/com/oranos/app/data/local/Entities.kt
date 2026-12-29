@@ -49,3 +49,42 @@ data class MessageEntity(
     val content: String,
     val createdAt: Long = System.currentTimeMillis()
 )
+
+@Entity(tableName = "habits")
+data class HabitEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val name: String,
+    val reminderEnabled: Boolean = false,
+    val reminderMinute: Int = 20 * 60,
+    val createdAt: Long = System.currentTimeMillis()
+)
+
+@Entity(tableName = "habit_logs", primaryKeys = ["habitId", "date"])
+data class HabitLogEntity(
+    val habitId: Long,
+    val date: Long,
+    val completedAt: Long = System.currentTimeMillis()
+)
+
+@Entity(tableName = "transactions")
+data class TransactionEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val type: String = "expense",
+    val amount: Double = 0.0,
+    val category: String = "other",
+    val note: String = "",
+    val date: Long = System.currentTimeMillis(),
+    val createdAt: Long = System.currentTimeMillis()
+)
+
+@Entity(tableName = "attachments")
+data class AttachmentEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val name: String,
+    val uri: String,
+    val mime: String = "",
+    val size: Long = 0,
+    val projectId: Long? = null,
+    val noteId: Long? = null,
+    val createdAt: Long = System.currentTimeMillis()
+)

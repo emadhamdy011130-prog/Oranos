@@ -94,3 +94,69 @@ interface MessageDao {
     @Query("DELETE FROM messages")
     suspend fun clear()
 }
+
+@Dao
+interface HabitDao {
+    @Query("SELECT * FROM habits ORDER BY createdAt ASC")
+    fun observeAll(): Flow<List<HabitEntity>>
+
+    @Query("SELECT * FROM habit_logs")
+    fun observeAllLogs(): Flow<List<HabitLogEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(habit: HabitEntity): Long
+
+    @Update
+    suspend fun update(habit: HabitEntity)
+
+    @Delete
+    suspend fun delete(habit: HabitEntity)
+
+    @Query("DELETE FROM habit_logs WHERE habitId = :habitId")
+    suspend fun deleteLogs(habitId: Long)
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertLog(log: HabitLogEntity)
+
+    @Query("DELETE FROM habit_logs WHERE habitId = :habitId AND date = :date")
+    suspend fun deleteLog(habitId: Long, date: Long)
+
+    @Query("SELECT * FROM habit_logs WHERE habitId = :habitId AND date = :date")
+    suspend fun getLog(habitId: Long, date: Long): HabitLogEntity?
+}
+
+@Dao
+interface TransactionDao {
+    @Query("SELECT * FROM transactions ORDER BY date DESC, id DESC")
+    fun observeAll(): Flow<List<TransactionEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(transaction: TransactionEntity): Long
+
+    @Update
+    suspend fun update(transaction: TransactionEntity)
+
+    @Delete
+    suspend fun delete(transaction: TransactionEntity)
+}
+
+@Dao
+interface AttachmentDao {
+    @Query("SELECT * FROM attachments ORDER BY createdAt DESC")
+    fun observeAll(): Flow<List<AttachmentEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(attachment: AttachmentEntity): Long
+
+    @Update
+    suspend fun update(attachment: AttachmentEntity)
+
+    @Delete
+    suspend fun delete(attachment: AttachmentEntity)
+
+    @Query("UPDATE attachments SET projectId = NULL WHERE projectId = :projectId")
+    suspend fun unlinkProject(projectId: Long)
+
+    @Query("UPDATE attachments SET noteId = NULL WHERE noteId = :noteId")
+    suspend fun unlinkNote(noteId: Long)
+}

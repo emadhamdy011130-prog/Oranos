@@ -2,6 +2,8 @@ package com.oranos.app.data.settings
 
 import android.content.Context
 import android.content.SharedPreferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -18,7 +20,9 @@ data class AppSettings(
     val provider: String = "offline",
     val baseUrl: String = "",
     val apiKey: String = "",
-    val model: String = ""
+    val model: String = "",
+    val ttsEnabled: Boolean = false,
+    val monthlyBudget: Double = 0.0
 )
 
 object AiDefaults {
@@ -59,8 +63,18 @@ class SettingsRepository(context: Context) {
             provider = p[PROVIDER] ?: "offline",
             baseUrl = p[BASE_URL] ?: "",
             apiKey = p[API_KEY] ?: "",
-            model = p[MODEL] ?: ""
+            model = p[MODEL] ?: "",
+            ttsEnabled = p[TTS_ENABLED] ?: false,
+            monthlyBudget = p[MONTHLY_BUDGET] ?: 0.0
         )
+    }
+
+    suspend fun setTtsEnabled(enabled: Boolean) {
+        appContext.dataStore.edit { it[TTS_ENABLED] = enabled }
+    }
+
+    suspend fun setMonthlyBudget(amount: Double) {
+        appContext.dataStore.edit { it[MONTHLY_BUDGET] = amount }
     }
 
     suspend fun setTheme(value: String) {
@@ -94,6 +108,8 @@ class SettingsRepository(context: Context) {
         private val BASE_URL = stringPreferencesKey("base_url")
         private val API_KEY = stringPreferencesKey("api_key")
         private val MODEL = stringPreferencesKey("model")
+        private val TTS_ENABLED = booleanPreferencesKey("tts_enabled")
+        private val MONTHLY_BUDGET = doublePreferencesKey("monthly_budget")
         const val KEY_LANGUAGE = "language"
     }
 }
