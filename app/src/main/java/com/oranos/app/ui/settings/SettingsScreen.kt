@@ -6,7 +6,11 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AccountBalanceWallet
+import androidx.compose.material.icons.rounded.AttachFile
+import androidx.compose.material.icons.rounded.BarChart
 import androidx.compose.material.icons.rounded.Psychology
+import androidx.compose.material.icons.rounded.Repeat
 import androidx.compose.material.icons.rounded.StickyNote2
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -51,6 +55,10 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { c.settingsRepository.setAssistantName(name) }
     }
 
+    fun setTtsEnabled(enabled: Boolean) {
+        viewModelScope.launch { c.settingsRepository.setTtsEnabled(enabled) }
+    }
+
     fun saveAi(provider: String, baseUrl: String, apiKey: String, model: String) {
         viewModelScope.launch { c.settingsRepository.setAiConfig(provider, baseUrl, apiKey, model) }
     }
@@ -69,6 +77,10 @@ fun SettingsScreen(
     container: AppContainer,
     onOpenMemory: () -> Unit,
     onOpenNotes: () -> Unit,
+    onOpenHabits: () -> Unit,
+    onOpenFinance: () -> Unit,
+    onOpenFiles: () -> Unit,
+    onOpenReports: () -> Unit,
     vm: SettingsViewModel = viewModel()
 ) {
     val settings by vm.settings.collectAsStateWithLifecycle()
@@ -183,6 +195,21 @@ fun SettingsScreen(
                         shape = RoundedCornerShape(14.dp),
                         modifier = Modifier.fillMaxWidth()
                     )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = stringResource(R.string.settings_tts),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Switch(
+                            checked = settings.ttsEnabled,
+                            onCheckedChange = { vm.setTtsEnabled(it) }
+                        )
+                    }
                 }
             }
 
@@ -293,6 +320,62 @@ fun SettingsScreen(
                             )
                             Spacer(Modifier.width(6.dp))
                             Text(stringResource(R.string.notes_title), maxLines = 1)
+                        }
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        OutlinedButton(
+                            onClick = onOpenHabits,
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Repeat,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            Text(stringResource(R.string.habits_title), maxLines = 1)
+                        }
+                        OutlinedButton(
+                            onClick = onOpenFinance,
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.AccountBalanceWallet,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            Text(stringResource(R.string.finance_title), maxLines = 1)
+                        }
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        OutlinedButton(
+                            onClick = onOpenFiles,
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.AttachFile,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            Text(stringResource(R.string.files_title), maxLines = 1)
+                        }
+                        OutlinedButton(
+                            onClick = onOpenReports,
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.BarChart,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            Text(stringResource(R.string.reports_title), maxLines = 1)
                         }
                     }
                 }
