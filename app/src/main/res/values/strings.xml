@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Oranos</string>
+
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_tasks">المهام</string>
+    <string name="nav_assistant">المساعد</string>
+    <string name="nav_spaces">المساحات</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="more_title">المزيد</string>
+
+    <string name="greeting_morning">صباح الخير</string>
+    <string name="greeting_evening">مساء الخير</string>
+    <string name="greeting_night">ليلة هادئة</string>
+    <string name="dashboard_subtitle">نظرة سريعة على يومك</string>
+    <string name="stat_tasks_today">مهام اليوم</string>
+    <string name="stat_open_tasks">مهام مفتوحة</string>
+    <string name="stat_notes">ملاحظات</string>
+    <string name="stat_projects">مشاريع</string>
+    <string name="quick_add_task">مهمة جديدة</string>
+    <string name="quick_new_note">ملاحظة جديدة</string>
+    <string name="quick_ask_assistant">اسأل المساعد</string>
+    <string name="quick_memory">الذاكرة</string>
+    <string name="section_today">اليوم</string>
+    <string name="section_upcoming">القادمة</string>
+    <string name="section_projects">المشاريع النشطة</string>
+
+    <string name="empty_tasks">لا توجد مهام بعد</string>
+    <string name="empty_notes">لا توجد ملاحظات بعد</string>
+    <string name="empty_projects">لا توجد مشاريع بعد</string>
+    <string name="empty_memory">لا توجد معلومات محفوظة</string>
+    <string name="empty_chat">ابدأ محادثة مع مساعدك الذكي</string>
+
+    <string name="tasks_title">المهام</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_active">قيد التنفيذ</string>
+    <string name="filter_done">مكتملة</string>
+    <string name="task_new">مهمة جديدة</string>
+    <string name="task_edit">تعديل المهمة</string>
+    <string name="task_title_hint">عنوان المهمة</string>
+    <string name="task_details_hint">تفاصيل (اختياري)</string>
+    <string name="task_priority">الأولوية</string>
+    <string name="priority_low">منخفضة</string>
+    <string name="priority_medium">متوسطة</string>
+    <string name="priority_high">عالية</string>
+    <string name="task_due">موعد الاستحقاق</string>
+    <string name="task_reminder_on">تذكير في الموعد</string>
+    <string name="task_no_due">بدون موعد</string>
+    <string name="task_project">المشروع</string>
+    <string name="no_project">بدون مشروع</string>
+
+    <string name="save">حفظ</string>
+    <string name="cancel">إلغاء</string>
+    <string name="delete">حذف</string>
+    <string name="add">إضافة</string>
+    <string name="done">تم</string>
+
+    <string name="reminder_channel_name">تذكيرات Oranos</string>
+    <string name="reminder_channel_desc">تذكيرات المهام والمواعيد</string>
+
+    <string name="notes_title">الملاحظات</string>
+    <string name="note_new">ملاحظة جديدة</string>
+    <string name="note_title_hint">العنوان</string>
+    <string name="note_body_hint">اكتب أفكارك هنا...</string>
+
+    <string name="projects_title">المساحات والمشاريع</string>
+    <string name="project_new">مشروع جديد</string>
+    <string name="project_name_hint">اسم المشروع</string>
+    <string name="project_desc_hint">وصف المشروع (اختياري)</string>
+    <string name="project_progress">نسبة الإنحاز</string>
+    <string name="project_tasks">المهام المرتبطة</string>
+    <string name="project_empty_tasks">لا توجد مهام مرتبطة بهذا المشروع</string>
+
+    <string name="assistant_title">المساعد الذكي</string>
+    <string name="assistant_hint">اكتب رسالتك...</string>
+    <string name="assistant_thinking">يفكر...</string>
+    <string name="assistant_send">إرسال</string>
+    <string name="assistant_voice">إدخال صوتي</string>
+    <string name="assistant_offline">لا يوجد مزود ذكاء اصطناعي مفعل. أضف مفتاح API من الإعدادات.</string>
+    <string name="assistant_clear">مسح المحادثة</string>
+    <string name="assistant_error">تعذر الوصول إلى مزود الذكاء</string>
+    <string name="assistant_greeting">أهلاً! أنا مساعدك الشخصي. كيف أقدر أساعدك اليوم؟</string>
+
+    <string name="memory_title">الذاكرة الذكية</string>
+    <string name="memory_new">معلومة جديدة</string>
+    <string name="memory_hint">مثال: أفضل وقت للعمل لدي صباحًا</string>
+    <string name="memory_type">النوع</string>
+    <string name="memory_type_fact">معلومة</string>
+    <string name="memory_type_pref">تفضيل</string>
+    <string name="memory_type_goal">هدف</string>
+    <string name="memory_type_decision">قرار</string>
+    <string name="memory_search_hint">ابحث في الذاكرة</string>
+
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_appearance">المظهر</string>
+    <string name="theme_dark">داكن</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_system">حسب النظام</string>
+    <string name="settings_language">اللغة</string>
+    <string name="lang_arabic">العربية</string>
+    <string name="lang_english">English</string>
+    <string name="settings_assistant">المساعد</string>
+    <string name="assistant_name">اسم المساعد</string>
+    <string name="settings_ai">مزود الذكاء الاصطناعي</string>
+    <string name="ai_provider">المزود</string>
+    <string name="provider_openrouter">OpenRouter</string>
+    <string name="provider_openai">OpenAI متوافق</string>
+    <string name="provider_gemini">Google Gemini</string>
+    <string name="provider_offline">بدون اتصال (محلي)</string>
+    <string name="ai_base_url">رابط الخدمة (Base URL)</string>
+    <string name="ai_api_key">مفتاح API</string>
+    <string name="ai_model">النموذج</string>
+    <string name="ai_save">حفظ إعدادات الذكاء</string>
+    <string name="ai_saved">تم حفظ الإعدادات</string>
+    <string name="settings_about">حول التطبيق</string>
+    <string name="about_version">الإصدار</string>
+    <string name="privacy_note">بياناتك محفوظة محليًا على جهازك.</string>
+
+    <string name="more_coming">ميزات المرحلة القادمة</string>
+    <string name="more_coming_desc">الصوت المتقدم، المالية، العادات، الأتمتة، التكاملات، الوكلاء المتعددون</string>
+
+    <string name="back">رجوع</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="loading">جارٍ التحميل...</string>
+    <string name="error_generic">حدث خطأ، حاول مرة أخرى</string>
+    <string name="overdue">متأخرة</string>
+    <string name="label_today">اليوم</string>
+    <string name="label_tomorrow">غدًا</string>
+</resources>
