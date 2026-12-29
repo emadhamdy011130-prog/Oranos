@@ -74,6 +74,10 @@ fun DashboardScreen(
     onNewTask: () -> Unit,
     onNewNote: () -> Unit,
     onOpenProject: (Long) -> Unit,
+    onOpenHabits: () -> Unit,
+    onOpenFinance: () -> Unit,
+    onOpenFiles: () -> Unit,
+    onOpenReports: () -> Unit,
     vm: DashboardViewModel = viewModel()
 ) {
     val tasks by vm.tasks.collectAsStateWithLifecycle()
@@ -154,6 +158,35 @@ fun DashboardScreen(
                         icon = Icons.Rounded.Psychology,
                         label = stringResource(R.string.quick_memory),
                         onClick = onOpenMemory,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+
+            item {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    QuickAction(
+                        icon = Icons.Rounded.Repeat,
+                        label = stringResource(R.string.quick_habits),
+                        onClick = onOpenHabits,
+                        modifier = Modifier.weight(1f)
+                    )
+                    QuickAction(
+                        icon = Icons.Rounded.AccountBalanceWallet,
+                        label = stringResource(R.string.quick_finance),
+                        onClick = onOpenFinance,
+                        modifier = Modifier.weight(1f)
+                    )
+                    QuickAction(
+                        icon = Icons.Rounded.AttachFile,
+                        label = stringResource(R.string.quick_files),
+                        onClick = onOpenFiles,
+                        modifier = Modifier.weight(1f)
+                    )
+                    QuickAction(
+                        icon = Icons.Rounded.BarChart,
+                        label = stringResource(R.string.quick_reports),
+                        onClick = onOpenReports,
                         modifier = Modifier.weight(1f)
                     )
                 }

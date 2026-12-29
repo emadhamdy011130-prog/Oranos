@@ -33,11 +33,15 @@ import com.oranos.app.AppContainer
 import com.oranos.app.R
 import com.oranos.app.ui.assistant.AssistantScreen
 import com.oranos.app.ui.dashboard.DashboardScreen
+import com.oranos.app.ui.files.FilesScreen
+import com.oranos.app.ui.finance.FinanceScreen
+import com.oranos.app.ui.habits.HabitsScreen
 import com.oranos.app.ui.memory.MemoryScreen
 import com.oranos.app.ui.notes.NoteEditorScreen
 import com.oranos.app.ui.notes.NotesScreen
 import com.oranos.app.ui.projects.ProjectDetailScreen
 import com.oranos.app.ui.projects.ProjectsScreen
+import com.oranos.app.ui.reports.ReportsScreen
 import com.oranos.app.ui.settings.SettingsScreen
 import com.oranos.app.ui.tasks.TasksScreen
 
@@ -49,6 +53,10 @@ object Routes {
     const val SETTINGS = "settings"
     const val NOTES = "notes"
     const val MEMORY = "memory"
+    const val HABITS = "habits"
+    const val FINANCE = "finance"
+    const val FILES = "files"
+    const val REPORTS = "reports"
     const val NOTE_EDITOR = "note/{noteId}"
     const val PROJECT_DETAIL = "project/{projectId}"
 
@@ -131,7 +139,11 @@ fun AppRoot(container: AppContainer) {
                     onOpenProjects = { navController.navigate(Routes.SPACES) },
                     onNewTask = { navController.navigate(Routes.TASKS) },
                     onNewNote = { navController.navigate(Routes.noteEditor(0)) },
-                    onOpenProject = { id -> navController.navigate(Routes.projectDetail(id)) }
+                    onOpenProject = { id -> navController.navigate(Routes.projectDetail(id)) },
+                    onOpenHabits = { navController.navigate(Routes.HABITS) },
+                    onOpenFinance = { navController.navigate(Routes.FINANCE) },
+                    onOpenFiles = { navController.navigate(Routes.FILES) },
+                    onOpenReports = { navController.navigate(Routes.REPORTS) }
                 )
             }
             composable(Routes.TASKS) {
@@ -153,7 +165,11 @@ fun AppRoot(container: AppContainer) {
                 SettingsScreen(
                     container = container,
                     onOpenMemory = { navController.navigate(Routes.MEMORY) },
-                    onOpenNotes = { navController.navigate(Routes.NOTES) }
+                    onOpenNotes = { navController.navigate(Routes.NOTES) },
+                    onOpenHabits = { navController.navigate(Routes.HABITS) },
+                    onOpenFinance = { navController.navigate(Routes.FINANCE) },
+                    onOpenFiles = { navController.navigate(Routes.FILES) },
+                    onOpenReports = { navController.navigate(Routes.REPORTS) }
                 )
             }
             composable(Routes.NOTES) {
@@ -176,6 +192,30 @@ fun AppRoot(container: AppContainer) {
             }
             composable(Routes.MEMORY) {
                 MemoryScreen(
+                    container = container,
+                    onBack = { navController.popBackStack() }
+                )
+            }
+            composable(Routes.HABITS) {
+                HabitsScreen(
+                    container = container,
+                    onBack = { navController.popBackStack() }
+                )
+            }
+            composable(Routes.FINANCE) {
+                FinanceScreen(
+                    container = container,
+                    onBack = { navController.popBackStack() }
+                )
+            }
+            composable(Routes.FILES) {
+                FilesScreen(
+                    container = container,
+                    onBack = { navController.popBackStack() }
+                )
+            }
+            composable(Routes.REPORTS) {
+                ReportsScreen(
                     container = container,
                     onBack = { navController.popBackStack() }
                 )
