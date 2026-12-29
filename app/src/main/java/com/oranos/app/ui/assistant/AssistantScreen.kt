@@ -3,7 +3,10 @@ package com.oranos.app.ui.assistant
 import android.app.Activity
 import android.app.Application
 import android.content.Intent
+import android.os.Handler
+import android.os.Looper
 import android.speech.RecognizerIntent
+import android.speech.tts.TextToSpeech
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
@@ -16,6 +19,7 @@ import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.Mic
+import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -121,6 +125,38 @@ fun AssistantScreen(
     val listState = rememberLazyListState()
     val context = LocalContext.current
     var confirmClear by remember { mutableStateOf(false) }
+
+    // Text-to-speech: reads assistant replies aloud when enabled in Settings.
+    val mainHandler = remember { Handler(Looper.getMainLooper()) }
+    var ttsReady by remember { mutableStateOf(false) }
+    val tts = remember {
+        TextToSpeech(context) { status ->
+            mainHandler.post { ttsReady = status == TextToSpeech.SUCCESS }
+        }
+    }
+    DisposableEffect(Unit) {
+        onDispose {
+            tts.stop()
+            tts.shutdown()
+        }
+    }
+    fun speak(text: String) {
+        if (!ttsReady) return
+        try {
+            tts.language = Locale.getDefault()
+            tts.speak(speechText(text), TextToSpeech.QUEUE_FLUSH, null, "oranos")
+        } catch (_: Exception) {
+        }
+    }
+    var lastSpokenId by remember { mutableStateOf(0L) }
+    LaunchedEffect(messages.size, settings.ttsEnabled, ttsReady) {
+        if (!settings.ttsEnabled || !ttsReady) return@LaunchedEffect
+        val last = messages.lastOrNull { it.role == "assistant" } ?: return@LaunchedEffect
+        if (last.id != lastSpokenId) {
+            lastSpokenId = last.id
+            speak(last.content)
+        }
+    }
 
     val configured = settings.provider != "offline" && settings.apiKey.isNotBlank()
 
@@ -264,7 +300,12 @@ fun AssistantScreen(
                 }
                 items(messages.size) { index ->
                     val message = messages[index]
-                    MessageBubble(text = message.content, isUser = message.role == "user")
+                    val isUser = message.role == "user"
+                    MessageBubble(
+                        text = message.content,
+                        isUser = isUser,
+                        onSpeak = if (!isUser) ({ speak(message.content) }) else null
+                    )
                 }
                 if (vm.sending) {
                     item { ThinkingBubble(stringResource(R.string.assistant_thinking)) }
@@ -294,11 +335,18 @@ fun AssistantScreen(
     }
 }
 
+private fun speechText(text: String): String =
+    text.replace(Regex("[#*`_>|]"), " ")
+        .replace("\n", "، ")
+        .replace(Regex("\\s+"), " ")
+        .trim()
+
 @Composable
-private fun MessageBubble(text: String, isUser: Boolean) {
+private fun MessageBubble(text: String, isUser: Boolean, onSpeak: (() -> Unit)? = null) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = if (isUser) Arrangement.End else Arrangement.Start
+        horizontalArrangement = if (isUser) Arrangement.End else Arrangement.Start,
+        verticalAlignment = Alignment.Bottom
     ) {
         Surface(
             color = if (isUser) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
@@ -316,6 +364,16 @@ private fun MessageBubble(text: String, isUser: Boolean) {
                 style = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
             )
+        }
+        if (onSpeak != null) {
+            IconButton(onClick = onSpeak, modifier = Modifier.size(36.dp)) {
+                Icon(
+                    imageVector = Icons.Rounded.VolumeUp,
+                    contentDescription = stringResource(R.string.assistant_speak),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
         }
     }
 }
