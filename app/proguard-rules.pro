@@ -1,0 +1,2 @@
+-keep class com.oranos.app.data.local.** { *; }
+-keepattributes *Annotation*
