@@ -7,6 +7,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AccountBalanceWallet
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AttachFile
 import androidx.compose.material.icons.rounded.BarChart
 import androidx.compose.material.icons.rounded.Psychology
@@ -81,11 +82,13 @@ fun SettingsScreen(
     onOpenFinance: () -> Unit,
     onOpenFiles: () -> Unit,
     onOpenReports: () -> Unit,
+    onOpenModels: () -> Unit,
     vm: SettingsViewModel = viewModel()
 ) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val language by vm.language.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
 
     var assistantName by remember { mutableStateOf("Oranos") }
     var provider by remember { mutableStateOf("offline") }
@@ -215,6 +218,19 @@ fun SettingsScreen(
 
             item {
                 SettingSection(title = stringResource(R.string.settings_ai)) {
+                    Button(
+                        onClick = onOpenModels,
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Add,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text(stringResource(R.string.models_manage))
+                    }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         providerOptions.take(2).forEach { (value, labelRes) ->
                             FilterChip(

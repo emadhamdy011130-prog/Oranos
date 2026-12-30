@@ -37,6 +37,7 @@ import com.oranos.app.ui.files.FilesScreen
 import com.oranos.app.ui.finance.FinanceScreen
 import com.oranos.app.ui.habits.HabitsScreen
 import com.oranos.app.ui.memory.MemoryScreen
+import com.oranos.app.ui.models.ModelsScreen
 import com.oranos.app.ui.notes.NoteEditorScreen
 import com.oranos.app.ui.notes.NotesScreen
 import com.oranos.app.ui.projects.ProjectDetailScreen
@@ -57,6 +58,7 @@ object Routes {
     const val FINANCE = "finance"
     const val FILES = "files"
     const val REPORTS = "reports"
+    const val MODELS = "models"
     const val NOTE_EDITOR = "note/{noteId}"
     const val PROJECT_DETAIL = "project/{projectId}"
 
@@ -169,7 +171,14 @@ fun AppRoot(container: AppContainer) {
                     onOpenHabits = { navController.navigate(Routes.HABITS) },
                     onOpenFinance = { navController.navigate(Routes.FINANCE) },
                     onOpenFiles = { navController.navigate(Routes.FILES) },
-                    onOpenReports = { navController.navigate(Routes.REPORTS) }
+                    onOpenReports = { navController.navigate(Routes.REPORTS) },
+                    onOpenModels = { navController.navigate(Routes.MODELS) }
+                )
+            }
+            composable(Routes.MODELS) {
+                ModelsScreen(
+                    container = container,
+                    onBack = { navController.popBackStack() }
                 )
             }
             composable(Routes.NOTES) {
